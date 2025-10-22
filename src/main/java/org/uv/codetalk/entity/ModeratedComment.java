@@ -20,6 +20,24 @@ public class ModeratedComment {
     @JoinColumn(name = "moderator_id")
     private Moderator moderator;
 
-    private LocalDateTime moderationDate;
+    @Column(columnDefinition = "TEXT")
     private String moderationReason;
+
+    private LocalDateTime moderationDate;
+
+    @Enumerated(EnumType.STRING)
+    private ModerationType moderationType;
+
+    private boolean actionTaken;
+
+    @Column(columnDefinition = "TEXT")
+    private String moderatorNotes;
+
+    @PrePersist
+    protected void onCreate() {
+        moderationDate = LocalDateTime.now();
+        if (moderationType == null) {
+            moderationType = ModerationType.MANUAL;
+        }
+    }
 }
