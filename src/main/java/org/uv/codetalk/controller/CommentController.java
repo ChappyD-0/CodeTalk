@@ -1,0 +1,11 @@
+package org.uv.codetalk.controller;
+
+import org.springframework.web.bind.annotation.RestController;
+
+
+
+@RestController("/comment")
+public class CommentController {
+
+
+}
